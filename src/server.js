@@ -12,6 +12,11 @@ app.get("/", (req, res) => {
   res.send("AI server is running");
 });
 
+app.post("/api/ai/chat", (req, res) => {
+  const { message } = req.body;
+  res.json({ reply: `AI received: ${message}` });
+});
+
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   console.log(`AI server running on port ${PORT}`);
